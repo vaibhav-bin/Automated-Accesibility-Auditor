@@ -9,7 +9,7 @@ import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import { useStore } from './store';
 import type { AuditViolation, AuditReport, FixResponse, ScanHistoryEntry } from './store';
 
-const API = 'https://automated-accisibility-auditor-1.onrender.com';
+const API = 'https://automated-accesibility-auditor-1.onrender.com';
 
 /* ─── API Helpers ─── */
 async function post<T>(path: string, body: unknown): Promise<T> {
