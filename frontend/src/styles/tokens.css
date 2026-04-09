@@ -1,0 +1,80 @@
+/* ═══════════════════════════════════════════════════════════
+   AccessibilityAuditor 3.0 — Design Tokens
+   Dark-mode first · Glassmorphic · Aurora accents
+   ═══════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ─── Surfaces ─── */
+  --void:           #08090e;
+  --abyss:          #0d0f18;
+  --obsidian:       #13152a;
+  --slate:          #1a1d35;
+  --elevated:       #22254a;
+
+  /* ─── Aurora Spectrum ─── */
+  --aurora-violet:  #a855f7;
+  --aurora-blue:    #3b82f6;
+  --aurora-cyan:    #06b6d4;
+  --aurora-emerald: #10b981;
+  --aurora-rose:    #f43f5e;
+  --aurora-amber:   #f59e0b;
+  --aurora-pink:    #ec4899;
+
+  /* ─── Text Hierarchy ─── */
+  --text-primary:   #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted:     #64748b;
+  --text-dim:       #475569;
+
+  /* ─── Glassmorphism ─── */
+  --glass-bg:       rgba(13, 15, 24, 0.72);
+  --glass-bg-solid: rgba(19, 21, 42, 0.88);
+  --glass-border:   rgba(168, 85, 247, 0.12);
+  --glass-border-hover: rgba(168, 85, 247, 0.28);
+  --glass-blur:     20px;
+  --glass-shadow:   0 8px 32px rgba(0, 0, 0, 0.37),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --glass-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5),
+                     inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  /* ─── Impact Colors ─── */
+  --impact-critical: #ef4444;
+  --impact-serious:  #f97316;
+  --impact-moderate: #eab308;
+  --impact-minor:    #3b82f6;
+  --impact-unknown:  #64748b;
+
+  /* ─── Level Colors ─── */
+  --level-a:   #10b981;
+  --level-aa:  #6366f1;
+  --level-aaa: #ec4899;
+
+  /* ─── Typography ─── */
+  --font-sans:  'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono:  'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+
+  /* ─── Spacing ─── */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 48px;
+
+  /* ─── Radius ─── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+
+  /* ─── Transitions ─── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+}

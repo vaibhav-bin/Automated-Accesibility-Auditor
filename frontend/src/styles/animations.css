@@ -1,0 +1,139 @@
+/* ═══════════════════════════════════════════════════════════
+   Keyframe Animations & Motion Utilities
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── Violation Pulse ─── */
+@keyframes violationPulse {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(244, 63, 94, 0.3),
+                0 0 4px rgba(244, 63, 94, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(244, 63, 94, 0.5),
+                0 0 8px rgba(244, 63, 94, 0.7),
+                0 0 56px rgba(244, 63, 94, 0.15);
+  }
+}
+
+/* ─── Glow Breathe ─── */
+@keyframes glowBreathe {
+  0%, 100% { opacity: 0.6; }
+  50%      { opacity: 1; }
+}
+
+/* ─── Scan Line ─── */
+@keyframes scanLine {
+  0%   { top: 0; opacity: 1; }
+  90%  { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* ─── Fade In Up ─── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Fade In Scale ─── */
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ─── Shimmer (loading) ─── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ─── Counter Glow ─── */
+@keyframes counterGlow {
+  0%   { text-shadow: 0 0 20px rgba(168, 85, 247, 0); }
+  50%  { text-shadow: 0 0 30px rgba(168, 85, 247, 0.4); }
+  100% { text-shadow: 0 0 20px rgba(168, 85, 247, 0); }
+}
+
+/* ─── Spin ─── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ─── Dot Pulse (loading indicator) ─── */
+@keyframes dotPulse {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ─── Utility Classes ─── */
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s var(--ease-out) both;
+}
+
+.animate-fade-in-scale {
+  animation: fadeInScale 0.3s var(--ease-out) both;
+}
+
+.animate-pulse-glow {
+  animation: violationPulse 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(168, 85, 247, 0) 0%,
+    rgba(168, 85, 247, 0.08) 50%,
+    rgba(168, 85, 247, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+/* ─── Stagger children ─── */
+.stagger-children > * {
+  animation: fadeInUp 0.35s var(--ease-out) both;
+}
+.stagger-children > *:nth-child(1)  { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2)  { animation-delay: 50ms; }
+.stagger-children > *:nth-child(3)  { animation-delay: 100ms; }
+.stagger-children > *:nth-child(4)  { animation-delay: 150ms; }
+.stagger-children > *:nth-child(5)  { animation-delay: 200ms; }
+.stagger-children > *:nth-child(6)  { animation-delay: 250ms; }
+.stagger-children > *:nth-child(7)  { animation-delay: 300ms; }
+.stagger-children > *:nth-child(8)  { animation-delay: 350ms; }
+.stagger-children > *:nth-child(9)  { animation-delay: 400ms; }
+.stagger-children > *:nth-child(10) { animation-delay: 450ms; }
+
+/* ─── Loading Dots ─── */
+.loading-dots {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+.loading-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--aurora-violet);
+  animation: dotPulse 1.4s ease-in-out infinite;
+}
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
