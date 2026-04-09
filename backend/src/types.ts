@@ -42,6 +42,7 @@ export type FixResponse = {
     rationale: string;
     patch: string;
     confidence: "low" | "medium" | "high";
+    confidenceScore: number;
   };
 };
 

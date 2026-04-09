@@ -1,0 +1,506 @@
+.hero {
+    background: #f5f3ef;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 44px 8vw;
+    gap: 5vw;
+    position: relative;
+    overflow: hidden;
+    border-radius: 0;
+    box-sizing: border-box;
+}
+
+#gc {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0
+}
+
+.hl {
+    flex: 0 0 40%;
+    z-index: 2;
+    position: relative
+}
+
+.hr {
+    flex: 1;
+    z-index: 2;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0
+}
+
+.eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #7a7a7a;
+    margin-bottom: 14px
+}
+
+.htitle {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 46px;
+    line-height: 1.06;
+    color: #0a0a0a
+}
+
+.htitle em {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400
+}
+
+.pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 18px
+}
+
+.pill {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #3a3a3a;
+    background: #edeae4;
+    border: 0.5px solid rgba(10, 10, 10, 0.1);
+    border-radius: 100px;
+    padding: 4px 10px
+}
+
+.hsub {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: #7a7a7a;
+    margin-top: 14px;
+    letter-spacing: 0.3px
+}
+
+.ubar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid rgba(10, 10, 10, 0.1);
+    border-radius: 9px;
+    padding: 9px 12px;
+    flex-shrink: 0
+}
+
+.utext {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: #3a3a3a;
+    flex: 1;
+    min-height: 16px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    white-space: nowrap
+}
+
+.ucursor {
+    display: inline-block;
+    width: 1.5px;
+    height: 13px;
+    background: #0a0a0a;
+    margin-left: 1px;
+    vertical-align: middle;
+    animation: bl 1s step-end infinite;
+    flex-shrink: 0
+}
+
+@keyframes bl {
+    0%, 100% {
+        opacity: 1
+    }
+    50% {
+        opacity: 0
+    }
+}
+
+.sbtn {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    padding: 7px 15px;
+    border-radius: 6px;
+    border: none;
+    background: #0a0a0a;
+    color: #f5f3ef;
+    cursor: pointer;
+    transition: all 0.25s;
+    white-space: nowrap;
+    flex-shrink: 0;
+    letter-spacing: 0.3px
+}
+
+.sbtn.go {
+    background: #c8ff00;
+    color: #0a0a0a;
+    transform: scale(0.94)
+}
+
+.bwin {
+    background: #fff;
+    border: 1px solid rgba(10, 10, 10, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+    transition: opacity 0.5s, transform 0.5s;
+    position: relative;
+    flex-shrink: 0
+}
+
+.bwin.show {
+    opacity: 1;
+    transform: translateY(0) scale(1)
+}
+
+.bchrome {
+    background: #edeae4;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 0.5px solid rgba(10, 10, 10, 0.08);
+    flex-shrink: 0
+}
+
+.bdots {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0
+}
+
+.bd {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%
+}
+
+.baddr {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: #7a7a7a;
+    border: 0.5px solid rgba(10, 10, 10, 0.06);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0
+}
+
+.wpage {
+    padding: 12px;
+    min-height: 195px;
+    position: relative;
+    overflow: hidden
+}
+
+.mnav {
+    height: 22px;
+    background: #e0ddd6;
+    border-radius: 3px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 8px;
+    transition: outline 0.4s
+}
+
+.nd {
+    height: 6px;
+    border-radius: 2px;
+    background: #c8c5be
+}
+
+.mimg {
+    height: 60px;
+    background: #e0ddd6;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    position: relative;
+    overflow: hidden;
+    transition: outline 0.4s
+}
+
+.shimmer-bar {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0);
+    transition: background 0.3s
+}
+
+.shimmer-bar.on {
+    animation: shim 1.3s ease-in-out infinite
+}
+
+@keyframes shim {
+    0% {
+        background: rgba(255, 255, 255, 0);
+        transform: translateX(-100%)
+    }
+
+    50% {
+        background: rgba(255, 255, 255, 0.22)
+    }
+
+    100% {
+        background: rgba(255, 255, 255, 0);
+        transform: translateX(100%)
+    }
+}
+
+.mtr {
+    height: 6px;
+    background: #e0ddd6;
+    border-radius: 2px;
+    margin-bottom: 5px
+}
+
+.mbtn {
+    width: 56px;
+    height: 14px;
+    background: #e0ddd6;
+    border-radius: 3px;
+    margin-top: 7px
+}
+
+.sline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background: #3b7dff;
+    top: 0;
+    opacity: 0;
+    z-index: 8;
+    pointer-events: none;
+    transition: opacity 0.2s
+}
+
+.sline.on {
+    opacity: 1;
+    animation: sd 2s linear forwards
+}
+
+@keyframes sd {
+    from {
+        top: 0
+    }
+
+    to {
+        top: 100%
+    }
+}
+
+.vtag {
+    position: absolute;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(-5px) scale(0.88);
+    transition: opacity 0.35s, transform 0.35s;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    pointer-events: none
+}
+
+.vtag.err {
+    background: rgba(255, 59, 92, 0.09);
+    border: 1px solid rgba(255, 59, 92, 0.3);
+    color: #ff3b5c
+}
+
+.vtag.fix {
+    background: rgba(0, 212, 170, 0.09);
+    border: 1px solid rgba(0, 212, 170, 0.3);
+    color: #00d4aa;
+    transition: all 0.5s
+}
+
+.vtag.show {
+    opacity: 1;
+    transform: translateY(0) scale(1)
+}
+
+.wcid {
+    opacity: 0.5;
+    font-size: 8px
+}
+
+.vdot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0
+}
+
+.violated {
+    outline: 1.5px dashed rgba(255, 59, 92, 0.4);
+    outline-offset: 2px
+}
+
+.okline {
+    outline: 1.5px dashed rgba(0, 212, 170, 0.4);
+    outline-offset: 2px;
+    transition: outline 0.5s
+}
+
+.ptrack {
+    height: 2px;
+    background: rgba(10, 10, 10, 0.06);
+    margin: 0 12px 8px;
+    border-radius: 1px;
+    overflow: hidden
+}
+
+.pfill {
+    height: 100%;
+    width: 0%;
+    background: #c8ff00;
+    transition: width 0.6s ease;
+    border-radius: 1px
+}
+
+.srow {
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+.slabel {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    color: #7a7a7a;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden
+}
+
+.sltext {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.sdot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #7a7a7a;
+    flex-shrink: 0;
+    transition: background 0.4s
+}
+
+.sdot.pulse {
+    background: #c8ff00;
+    animation: pp 1s ease-in-out infinite
+}
+
+.sdot.ai {
+    background: #00d4aa;
+    animation: none
+}
+
+.sdot.done {
+    background: #c8ff00;
+    animation: none
+}
+
+@keyframes pp {
+
+    0%,
+    100% {
+        opacity: 1
+    }
+
+    50% {
+        opacity: 0.25
+    }
+}
+
+.vctr {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    flex-shrink: 0
+}
+
+.vctr.show {
+    opacity: 1
+}
+
+.cnum {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    line-height: 1;
+    color: #ff3b5c;
+    transition: color 0.6s;
+    min-width: 2ch;
+    text-align: right
+}
+
+.cnum.ok {
+    color: #00d4aa
+}
+
+.clbl {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: #7a7a7a;
+    letter-spacing: 0.5px;
+    text-transform: uppercase
+}
+
+.score {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.4s, transform 0.4s;
+    flex-shrink: 0
+}
+
+.score.show {
+    opacity: 1;
+    transform: scale(1)
+}
+
+.snum {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    line-height: 1;
+    color: #c8ff00
+}

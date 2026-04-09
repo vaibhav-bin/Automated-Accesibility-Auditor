@@ -22,6 +22,7 @@ export function fallbackFix(request: FixRequest): FixResponse {
       rationale: "Screen readers rely on alt text to describe images. Decorative images should have empty alt.",
       patch: `<img src="..." alt="Describe what the image conveys" />\n\n<!-- If decorative -->\n<img src="..." alt="" role="presentation" />`,
       confidence: "high",
+      confidenceScore: 95,
     });
   }
 
@@ -31,6 +32,7 @@ export function fallbackFix(request: FixRequest): FixResponse {
       rationale: "Inputs need a programmatic label so assistive tech can announce purpose and state.",
       patch: `<label for="field">Field label</label>\n<input id="field" name="field" />\n\n<!-- OR -->\n<input aria-label="Field label" />`,
       confidence: "high",
+      confidenceScore: 90,
     });
   }
 
@@ -40,6 +42,7 @@ export function fallbackFix(request: FixRequest): FixResponse {
       rationale: "Low contrast makes content hard to read, especially for low-vision users.",
       patch: `/* Example: darken text or lighten background */\n.text { color: #111827; }\n.bg { background: #ffffff; }\n\n/* Verify contrast ratios with a contrast checker */`,
       confidence: "medium",
+      confidenceScore: 70,
     });
   }
 
@@ -49,6 +52,7 @@ export function fallbackFix(request: FixRequest): FixResponse {
       rationale: "Some ARIA attributes are not allowed on certain roles and can confuse assistive technologies.",
       patch: `<!-- Remove prohibited aria-* attributes from the element -->\n<div /* remove invalid aria-* here */>\n  ...\n</div>`,
       confidence: "medium",
+      confidenceScore: 65,
     });
   }
 
@@ -58,6 +62,7 @@ export function fallbackFix(request: FixRequest): FixResponse {
       "Gemini is currently unavailable (rate limited/quota). Use the rule description and affected element to apply the recommended fix.",
     patch: `Affected selector:\n${request.selector}\n\nSuggested approach:\n- Read the rule docs\n- Apply the minimal change that gives the element an accessible name/role/state\n- Re-run the audit to confirm`,
     confidence: "low",
+    confidenceScore: 30,
   });
 }
 

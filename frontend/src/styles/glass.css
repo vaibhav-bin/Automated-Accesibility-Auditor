@@ -1,220 +1,288 @@
 /* ═══════════════════════════════════════════════════════════
-   Glassmorphism Utility Classes
+   AccessAudit — Component Classes
+   Editorial cards · Tactile hover · Semantic chips
    ═══════════════════════════════════════════════════════════ */
 
-.glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-}
-
-.glass-solid {
-  background: var(--glass-bg-solid);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-}
-
-.glass-hover:hover {
-  border-color: var(--glass-border-hover);
-  box-shadow: var(--glass-shadow-lg);
-}
-
-.glass-active {
-  border-color: rgba(168, 85, 247, 0.35);
-  background: rgba(168, 85, 247, 0.08);
-}
-
-/* ─── Glass Panel ─── */
-.glass-panel {
-  background: var(--glass-bg-solid);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--glass-border);
+/* ─── Card ─── */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  box-shadow: var(--glass-shadow);
-  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s var(--ease-out),
+              box-shadow 0.3s var(--ease-out);
 }
-
-.glass-panel-header {
-  padding: var(--space-lg);
-  border-bottom: 1px solid var(--glass-border);
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+}
+.card-header {
+  padding: var(--space-lg) var(--space-xl);
+  border-bottom: 1px solid var(--border2);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: var(--space-md);
 }
-
-.glass-panel-header h2 {
+.card-header h2 {
   font-size: 14px;
   font-weight: 700;
-  color: var(--text-primary);
   margin: 0;
-  letter-spacing: -0.3px;
+}
+.card-body {
+  padding: var(--space-xl);
 }
 
-.glass-panel-body {
-  padding: var(--space-lg);
+/* ─── Card with accent bottom-border on hover ─── */
+.card-accent {
+  overflow: hidden;
+}
+.card-accent::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--card-accent, var(--accent));
+  transform: scaleX(0);
+  transition: transform 0.3s var(--ease-out);
+}
+.card-accent:hover::after {
+  transform: scaleX(1);
 }
 
-/* ─── Glass Card ─── */
-.glass-card {
-  background: rgba(19, 21, 42, 0.65);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-md);
-  padding: var(--space-lg);
-  cursor: pointer;
-  transition: transform var(--duration-normal) var(--ease-out),
-              border-color var(--duration-normal) var(--ease-out),
-              box-shadow var(--duration-normal) var(--ease-out);
+/* ─── Dark Card (hero, AI insight) ─── */
+.card-dark {
+  background: var(--ink);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius-lg);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
 }
 
-.glass-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--glass-border-hover);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
-}
-
-.glass-card.active {
-  border-color: rgba(168, 85, 247, 0.45);
-  background: rgba(168, 85, 247, 0.06);
-  outline: 2px solid rgba(168, 85, 247, 0.3);
-  outline-offset: 2px;
-}
-
-/* ─── Glass Button ─── */
-.glass-btn {
+/* ─── Buttons ─── */
+.btn {
   display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
   padding: 10px 18px;
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(59, 130, 246, 0.15));
-  border: 1px solid rgba(168, 85, 247, 0.35);
   border-radius: var(--radius-sm);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
+  border: none;
   cursor: pointer;
-  transition: all var(--duration-normal) var(--ease-out);
+  transition: all 0.25s var(--ease-out);
   letter-spacing: 0.2px;
 }
-
-.glass-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.3), rgba(59, 130, 246, 0.25));
-  box-shadow: 0 8px 24px rgba(168, 85, 247, 0.2);
-  border-color: rgba(168, 85, 247, 0.5);
-}
-
-.glass-btn:active:not(:disabled) {
-  transform: translateY(0);
-}
-
-.glass-btn:disabled {
-  opacity: 0.45;
+.btn:disabled {
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
-.glass-btn-lg {
-  padding: 14px 28px;
-  font-size: 15px;
-  border-radius: var(--radius-md);
+/* Ghost button */
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--ink2);
+}
+.btn-ghost:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  border-color: var(--ink3);
 }
 
-.glass-btn-glow {
-  box-shadow: 0 0 20px rgba(168, 85, 247, 0.15);
+/* Solid black button */
+.btn-solid {
+  background: var(--ink);
+  color: #fff;
+  border: 1px solid var(--ink);
+}
+.btn-solid:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
 }
 
-.glass-btn-glow:hover:not(:disabled) {
-  box-shadow: 0 0 30px rgba(168, 85, 247, 0.3), 0 8px 24px rgba(168, 85, 247, 0.15);
+/* Lime accent button */
+.btn-accent {
+  background: var(--accent);
+  color: var(--ink);
+  border: 1px solid var(--accent);
+  font-weight: 800;
+}
+.btn-accent:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(200,255,0,0.3);
 }
 
-/* ─── Glass Input ─── */
-.glass-input {
+/* Small button */
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 11px;
+}
+
+/* ─── Input ─── */
+.input {
   width: 100%;
-  padding: 12px 16px;
-  background: rgba(8, 9, 14, 0.6);
-  border: 1px solid var(--glass-border);
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border-sidebar);
   border-radius: var(--radius-sm);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  font-size: 14px;
-  transition: border-color var(--duration-normal) var(--ease-out),
-              box-shadow var(--duration-normal) var(--ease-out);
-  outline: none;
-}
-
-.glass-input:focus {
-  border-color: rgba(168, 85, 247, 0.5);
-  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1);
-}
-
-.glass-input::placeholder {
-  color: var(--text-dim);
-}
-
-/* ─── Glass Select ─── */
-.glass-select {
-  padding: 8px 12px;
-  background: rgba(8, 9, 14, 0.6);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-sm);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
+  color: #fff;
+  font-family: var(--font-mono);
   font-size: 13px;
   outline: none;
-  cursor: pointer;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(200,255,0,0.15);
+}
+.input::placeholder {
+  color: rgba(255,255,255,0.3);
 }
 
-/* ─── Glass Pill ─── */
-.glass-pill {
+/* ─── Pills ─── */
+.pill {
   display: inline-flex;
   align-items: center;
-  padding: 3px 10px;
+  padding: 2px 8px;
   border-radius: var(--radius-full);
   font-size: 11px;
   font-weight: 600;
+  font-family: var(--font-mono);
   letter-spacing: 0.3px;
-  text-transform: uppercase;
-  border: 1px solid transparent;
+}
+.pill-danger {
+  background: rgba(255,59,92,0.15);
+  color: var(--danger);
+}
+.pill-warn {
+  background: rgba(255,107,53,0.15);
+  color: var(--warn);
+}
+.pill-neutral {
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.6);
 }
 
-.pill-critical {
-  background: rgba(239, 68, 68, 0.15);
-  border-color: rgba(239, 68, 68, 0.4);
-  color: #fca5a5;
+/* ─── Chips (filter & violation metadata) ─── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 500;
+  font-family: var(--font-mono);
+  letter-spacing: 0.3px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
 }
-.pill-serious {
-  background: rgba(249, 115, 22, 0.15);
-  border-color: rgba(249, 115, 22, 0.4);
-  color: #fdba74;
+.chip-wcag {
+  background: var(--chip-wcag-bg);
+  color: var(--chip-wcag-fg);
 }
-.pill-moderate {
-  background: rgba(234, 179, 8, 0.15);
-  border-color: rgba(234, 179, 8, 0.4);
-  color: #fde047;
+.chip-element {
+  background: var(--chip-element-bg);
+  color: var(--chip-element-fg);
 }
-.pill-minor {
-  background: rgba(59, 130, 246, 0.15);
-  border-color: rgba(59, 130, 246, 0.4);
-  color: #93c5fd;
+.chip-impact {
+  background: var(--chip-impact-bg);
+  color: var(--chip-impact-fg);
 }
-.pill-level-a {
-  background: rgba(16, 185, 129, 0.15);
-  border-color: rgba(16, 185, 129, 0.4);
-  color: #6ee7b7;
+
+/* Filter chip states */
+.chip-filter {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  color: var(--ink3);
 }
-.pill-level-aa {
-  background: rgba(99, 102, 241, 0.15);
-  border-color: rgba(99, 102, 241, 0.4);
-  color: #a5b4fc;
+.chip-filter.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
 }
-.pill-level-aaa {
-  background: rgba(236, 72, 153, 0.15);
-  border-color: rgba(236, 72, 153, 0.4);
-  color: #f9a8d4;
+.chip-filter:hover:not(.active) {
+  background: var(--paper2);
+  border-color: var(--ink3);
 }
+
+/* ─── Tab Bar ─── */
+.tab-bar {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+}
+.tab-item {
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  color: var(--ink3);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+.tab-item:hover { color: var(--ink2); }
+.tab-item.active {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* ─── Severity Dot ─── */
+.severity-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.severity-critical { background: var(--impact-critical); }
+.severity-serious  { background: var(--impact-serious); }
+.severity-moderate { background: var(--impact-moderate); }
+.severity-minor    { background: var(--impact-minor); }
+
+/* ─── Code Block ─── */
+.code-block {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: var(--ink);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-sm);
+  padding: var(--space-lg);
+  color: #4ade80;
+  overflow-x: auto;
+  margin: 0;
+}
+
+/* ─── Mono Label ─── */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--ink3);
+}
+.mono-label-light {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.4);
+}
+
+/* ─── Impact pills (for light bg) ─── */
+.impact-critical { color: var(--impact-critical); }
+.impact-serious  { color: var(--impact-serious); }
+.impact-moderate { color: var(--impact-moderate); }
+.impact-minor    { color: var(--impact-minor); }

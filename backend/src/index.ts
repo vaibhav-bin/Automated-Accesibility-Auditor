@@ -10,7 +10,9 @@ import { renderPdfFromReport } from "./pdf";
 import { summarizeReport } from "./aiSummary";
 import { fallbackFix } from "./fallbackFix";
 import { withRetry } from "./retry";
-import { getCachedAudit, storeAudit, getCachedFix, storeFix, getDb } from "./db";
+import { getCachedAudit, storeAudit, getCachedFix, storeFix, getDb, storeScanHistory, getScanHistory, storeSharedReport, getSharedReport } from "./db";
+import { nanoid } from "nanoid";
+import cron from "node-cron";
 
 const app = express();
 app.use(cors());
@@ -18,6 +20,14 @@ app.use(express.json({ limit: "4mb" }));
 
 const port = Number(process.env.PORT || 8787);
 const getGeminiKey = () => process.env.GEMINI_API_KEY || "";
+
+// Score calculator (mirrored from frontend)
+function calcScore(violations: any[]): number {
+  if (!violations.length) return 100;
+  const w: Record<string, number> = { critical: 10, serious: 5, moderate: 2, minor: 1 };
+  const p = violations.reduce((s: number, v: any) => s + (w[(v.impact || '').toLowerCase()] || 1), 0);
+  return Math.max(0, Math.round(100 - Math.min(p, 100)));
+}
 
 const fixCache = new TtlCache<FixResponse>(1000 * 60 * 30);
 const summaryCache = new TtlCache<any>(1000 * 60 * 15);
@@ -63,6 +73,10 @@ app.post("/api/audit", async (req, res) => {
 
     // Store in MongoDB (non-blocking)
     storeAudit(body.data.url, report).catch(() => undefined);
+
+    // Store scan history for sparkline trend (non-blocking)
+    const score = calcScore(report.violations);
+    storeScanHistory(body.data.url, score, report.violations.length).catch(() => undefined);
 
     return res.json(report);
   } catch (e: any) {
@@ -206,6 +220,51 @@ app.post("/api/ai/summary", async (req, res) => {
   } catch (e: any) {
     return res.status(502).json({ error: "AI summary failed", message: String(e?.message || e) });
   }
+});
+
+/* ═══════════════════════════════════════════════════════
+   POST /api/share — Save Report and Generate Permanent Link
+   ═══════════════════════════════════════════════════════ */
+app.post("/api/share", async (req, res) => {
+  const body = z.object({ url: z.string().url(), report: z.any() }).safeParse(req.body);
+  if (!body.success) return res.status(400).json({ error: "Invalid request" });
+
+  try {
+    const id = nanoid(10);
+    await storeSharedReport(id, body.data.url, body.data.report);
+    return res.json({ id, shareUrl: `/report/${id}` });
+  } catch (e: any) {
+    return res.status(500).json({ error: "Share failed", message: String(e?.message || e) });
+  }
+});
+
+/* ═══════════════════════════════════════════════════════
+   GET /api/shared/:id — Retrieve Shared Report
+   ═══════════════════════════════════════════════════════ */
+app.get("/api/shared/:id", async (req, res) => {
+  try {
+    const doc = await getSharedReport(req.params.id);
+    if (!doc) return res.status(404).json({ error: "Report not found or expired" });
+    return res.json(doc.report);
+  } catch (e: any) {
+    return res.status(500).json({ error: "Fetch failed", message: String(e?.message || e) });
+  }
+});
+
+app.get("/api/history", async (req, res) => {
+  const url = typeof req.query.url === "string" ? req.query.url : undefined;
+  const limit = Math.min(Number(req.query.limit) || 30, 100);
+  try {
+    const history = await getScanHistory(url, limit);
+    return res.json(history);
+  } catch (e: any) {
+    return res.status(500).json({ error: "Failed to fetch history", message: String(e?.message || e) });
+  }
+});
+
+// Mock Scheduled Audits system (Cron)
+cron.schedule('0 0 * * *', () => {
+  console.log('[CRON] Executing scheduled automated pipeline checks...');
 });
 
 app.listen(port, () => {

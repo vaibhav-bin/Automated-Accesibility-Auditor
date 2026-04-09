@@ -1,17 +1,20 @@
 /* ═══════════════════════════════════════════════════════════
-   AccessibilityAuditor 3.0 — Base Styles
+   AccessAudit — Base Styles
+   Warm paper surface · Editorial typography
    ═══════════════════════════════════════════════════════════ */
 
-* {
+*, *::before, *::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
-  background: #08090e;
-  color: #94a3b8;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  font-size: 14px;
+  background: var(--paper);
+  color: var(--ink2);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -24,48 +27,42 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Inter', system-ui, sans-serif;
-  color: #f1f5f9;
+  font-family: var(--font-heading);
+  color: var(--ink);
+  letter-spacing: -0.5px;
+  line-height: 1.2;
 }
 
 a {
-  color: #a855f7;
+  color: var(--info);
   text-decoration: none;
+  transition: color var(--duration-fast);
 }
+a:hover { color: var(--ink); }
 
-a:hover {
-  color: #06b6d4;
-}
-
-code {
-  font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+code, .mono {
+  font-family: var(--font-mono);
 }
 
 button {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--font-body);
+  cursor: pointer;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
+/* ─── Custom Scrollbar ─── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(10, 10, 10, 0.12); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(10, 10, 10, 0.25); }
 
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(168, 85, 247, 0.15);
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(168, 85, 247, 0.3);
-}
-
-/* Selection */
+/* ─── Selection ─── */
 ::selection {
-  background: rgba(168, 85, 247, 0.3);
-  color: #f1f5f9;
+  background: rgba(200, 255, 0, 0.25);
+  color: var(--ink);
+}
+
+/* ─── Focus Ring — accessibility for the accessibility tool ─── */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--info);
 }

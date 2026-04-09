@@ -1,38 +1,13 @@
 /* ═══════════════════════════════════════════════════════════
-   Keyframe Animations & Motion Utilities
+   AccessAudit — Animations
+   Editorial stagger · Tactile hover · Score ring
    ═══════════════════════════════════════════════════════════ */
 
-/* ─── Violation Pulse ─── */
-@keyframes violationPulse {
-  0%, 100% {
-    box-shadow: 0 0 12px rgba(244, 63, 94, 0.3),
-                0 0 4px rgba(244, 63, 94, 0.5);
-  }
-  50% {
-    box-shadow: 0 0 28px rgba(244, 63, 94, 0.5),
-                0 0 8px rgba(244, 63, 94, 0.7),
-                0 0 56px rgba(244, 63, 94, 0.15);
-  }
-}
-
-/* ─── Glow Breathe ─── */
-@keyframes glowBreathe {
-  0%, 100% { opacity: 0.6; }
-  50%      { opacity: 1; }
-}
-
-/* ─── Scan Line ─── */
-@keyframes scanLine {
-  0%   { top: 0; opacity: 1; }
-  90%  { opacity: 1; }
-  100% { top: 100%; opacity: 0; }
-}
-
-/* ─── Fade In Up ─── */
-@keyframes fadeInUp {
+/* ─── Fade Up (stagger base) ─── */
+@keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -40,15 +15,27 @@
   }
 }
 
-/* ─── Fade In Scale ─── */
-@keyframes fadeInScale {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
+/* ─── Fade In ─── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ─── Score Ring Fill ─── */
+@keyframes ringFill {
+  from { stroke-dashoffset: var(--ring-circumference); }
+  to   { stroke-dashoffset: var(--ring-offset); }
+}
+
+/* ─── AI Pulse Dot ─── */
+@keyframes pulse {
+  0%, 100% {
     opacity: 1;
     transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.8);
   }
 }
 
@@ -58,20 +45,18 @@
   100% { background-position: 200% 0; }
 }
 
-/* ─── Counter Glow ─── */
-@keyframes counterGlow {
-  0%   { text-shadow: 0 0 20px rgba(168, 85, 247, 0); }
-  50%  { text-shadow: 0 0 30px rgba(168, 85, 247, 0.4); }
-  100% { text-shadow: 0 0 20px rgba(168, 85, 247, 0); }
+/* ─── Scan Step Cycle ─── */
+@keyframes scanPulse {
+  0%, 100% { opacity: 0.6; }
+  50%      { opacity: 1; }
 }
 
-/* ─── Spin ─── */
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+/* ─── Bar Grow ─── */
+@keyframes barGrow {
+  from { width: 0%; }
 }
 
-/* ─── Dot Pulse (loading indicator) ─── */
+/* ─── Dot Pulse (loading) ─── */
 @keyframes dotPulse {
   0%, 80%, 100% {
     transform: scale(0.6);
@@ -83,44 +68,54 @@
   }
 }
 
-/* ─── Utility Classes ─── */
-.animate-fade-in-up {
-  animation: fadeInUp 0.4s var(--ease-out) both;
+/* ─── Slide Down (accordion) ─── */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 600px;
+  }
 }
 
-.animate-fade-in-scale {
-  animation: fadeInScale 0.3s var(--ease-out) both;
+/* ═══ Utility Classes ═══ */
+
+.animate-fade-up {
+  animation: fadeUp 0.4s var(--ease-out) both;
 }
 
-.animate-pulse-glow {
-  animation: violationPulse 2s ease-in-out infinite;
+.animate-fade-in {
+  animation: fadeIn 0.3s var(--ease-out) both;
 }
 
-.animate-shimmer {
-  background: linear-gradient(
-    90deg,
-    rgba(168, 85, 247, 0) 0%,
-    rgba(168, 85, 247, 0.08) 50%,
-    rgba(168, 85, 247, 0) 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 2s ease-in-out infinite;
+/* ─── Stagger children (50ms increments) ─── */
+.stagger > * {
+  animation: fadeUp 0.35s var(--ease-out) both;
 }
+.stagger > *:nth-child(1)  { animation-delay: 0ms; }
+.stagger > *:nth-child(2)  { animation-delay: 50ms; }
+.stagger > *:nth-child(3)  { animation-delay: 100ms; }
+.stagger > *:nth-child(4)  { animation-delay: 150ms; }
+.stagger > *:nth-child(5)  { animation-delay: 200ms; }
+.stagger > *:nth-child(6)  { animation-delay: 250ms; }
+.stagger > *:nth-child(7)  { animation-delay: 300ms; }
+.stagger > *:nth-child(8)  { animation-delay: 350ms; }
+.stagger > *:nth-child(9)  { animation-delay: 400ms; }
+.stagger > *:nth-child(10) { animation-delay: 450ms; }
+.stagger > *:nth-child(11) { animation-delay: 500ms; }
+.stagger > *:nth-child(12) { animation-delay: 550ms; }
 
-/* ─── Stagger children ─── */
-.stagger-children > * {
-  animation: fadeInUp 0.35s var(--ease-out) both;
+/* ─── AI Pulse Dot ─── */
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent2);
+  animation: pulse 2s ease-in-out infinite;
+  flex-shrink: 0;
 }
-.stagger-children > *:nth-child(1)  { animation-delay: 0ms; }
-.stagger-children > *:nth-child(2)  { animation-delay: 50ms; }
-.stagger-children > *:nth-child(3)  { animation-delay: 100ms; }
-.stagger-children > *:nth-child(4)  { animation-delay: 150ms; }
-.stagger-children > *:nth-child(5)  { animation-delay: 200ms; }
-.stagger-children > *:nth-child(6)  { animation-delay: 250ms; }
-.stagger-children > *:nth-child(7)  { animation-delay: 300ms; }
-.stagger-children > *:nth-child(8)  { animation-delay: 350ms; }
-.stagger-children > *:nth-child(9)  { animation-delay: 400ms; }
-.stagger-children > *:nth-child(10) { animation-delay: 450ms; }
 
 /* ─── Loading Dots ─── */
 .loading-dots {
@@ -129,11 +124,39 @@
   align-items: center;
 }
 .loading-dots span {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  background: var(--aurora-violet);
+  background: currentColor;
   animation: dotPulse 1.4s ease-in-out infinite;
 }
 .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
 .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+/* ─── Accordion expand ─── */
+.accordion-body {
+  animation: slideDown 0.3s var(--ease-out) both;
+  overflow: hidden;
+}
+
+/* ─── Score ring animation ─── */
+.score-ring-circle {
+  animation: ringFill 1.2s var(--ease-out) 0.3s both;
+}
+
+/* ─── Bar animation delay ─── */
+.bar-animated {
+  animation: barGrow 1s var(--ease-out) 0.4s both;
+}
+
+/* ─── Scan progress shimmer ─── */
+.scan-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0%,
+    #e0ff66 50%,
+    var(--accent) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
