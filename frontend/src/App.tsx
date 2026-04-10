@@ -225,11 +225,12 @@ function ViolationList() {
 
 function Topbar() {
   const { url, setUrl, loading, setLoading, setError, setReport, report } = useStore();
+  const [forceRescan, setForceRescan] = useState(false);
 
   const runAudit = async () => {
     setError(null); setLoading(true); setReport(null);
     try {
-      const r = await post<AuditReport>('/api/audit', { url, includeScreenshot: true, forceRescan: true });
+      const r = await post<AuditReport>('/api/audit', { url, includeScreenshot: true, forceRescan });
       setReport(r);
     } catch (e: any) {
       setError(String(e?.message || e));
@@ -256,15 +257,24 @@ function Topbar() {
   return (
     <header className="topbar">
       <div className="topbar-left" style={{ flex: 1, maxWidth: 600 }}>
-        <div className="url-row" style={{ width: '100%' }}>
+        <div className="url-row" style={{ width: '100%', display: 'flex', gap: '12px', alignItems: 'center' }}>
           <input
             className="url-input"
-            style={{ padding: '12px 16px', background: 'var(--paper2)', color: 'var(--ink)', borderColor: 'var(--border)' }}
+            style={{ flex: 1, padding: '12px 16px', background: 'var(--paper2)', color: 'var(--ink)', borderColor: 'var(--border)' }}
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder="https://..."
             onKeyDown={(e) => { if (e.key === 'Enter') runAudit(); }}
           />
+          <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: 'var(--ink3)', cursor: 'pointer', whiteSpace: 'nowrap' }}>
+            <input 
+              type="checkbox" 
+              checked={forceRescan} 
+              onChange={(e) => setForceRescan(e.target.checked)} 
+              style={{ accentColor: 'var(--accent)', cursor: 'pointer' }}
+            />
+            Force Re-Audit
+          </label>
         </div>
       </div>
       <div className="topbar-right">
