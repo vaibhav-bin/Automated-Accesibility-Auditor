@@ -22,6 +22,11 @@ export async function getDb(): Promise<Db> {
   await fixes.createIndex({ key: 1 }).catch(() => undefined);
   await fixes.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }).catch(() => undefined);
 
+  // PDF Cache — auto-delete after 24h
+  const pdfCache = db.collection("pdfCache");
+  await pdfCache.createIndex({ key: 1 }).catch(() => undefined);
+  await pdfCache.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }).catch(() => undefined);
+
   // Scan history — no TTL, persisted long-term for trend charts
   const history = db.collection("scanHistory");
   await history.createIndex({ url: 1, scannedAt: -1 }).catch(() => undefined);
@@ -68,6 +73,24 @@ export async function storeFix(key: string, fix: any) {
   await db.collection("fixes").updateOne(
     { key },
     { $set: { key, fix, createdAt: new Date(), expiresAt } },
+    { upsert: true },
+  );
+}
+
+export async function getCachedPdf(key: string) {
+  const db = await getDb();
+  return db.collection("pdfCache").findOne({
+    key,
+    expiresAt: { $gt: new Date() },
+  });
+}
+
+export async function storePdf(key: string, pdf: Buffer) {
+  const db = await getDb();
+  const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24h
+  await db.collection("pdfCache").updateOne(
+    { key },
+    { $set: { key, pdf, createdAt: new Date(), expiresAt } },
     { upsert: true },
   );
 }

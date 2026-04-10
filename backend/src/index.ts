@@ -10,7 +10,7 @@ import { renderPdfFromReport } from "./pdf";
 import { summarizeReport } from "./aiSummary";
 import { fallbackFix } from "./fallbackFix";
 import { withRetry } from "./retry";
-import { getCachedAudit, storeAudit, getCachedFix, storeFix, getDb, storeScanHistory, getScanHistory, storeSharedReport, getSharedReport } from "./db";
+import { getCachedAudit, storeAudit, getCachedFix, storeFix, getDb, storeScanHistory, getScanHistory, storeSharedReport, getSharedReport, getCachedPdf, storePdf } from "./db";
 import { nanoid } from "nanoid";
 import cron from "node-cron";
 
@@ -175,11 +175,24 @@ app.post("/api/report/pdf", async (req, res) => {
   if (!body.success) return res.status(400).json({ error: "Invalid request" });
 
   try {
-    const pdf = await renderPdfFromReport(body.data.report);
+    const report = body.data.report;
+    const cacheKey = `${report.targetUrl}_${report.generatedAt}`;
+
+    let pdfData: Buffer;
+    const cached = await getCachedPdf(cacheKey).catch(() => null);
+
+    if (cached && cached.pdf) {
+      pdfData = Buffer.isBuffer(cached.pdf) ? cached.pdf : 
+               (cached.pdf.buffer ? Buffer.from(cached.pdf.buffer) : Buffer.from(cached.pdf));
+    } else {
+      pdfData = await renderPdfFromReport(report);
+      storePdf(cacheKey, pdfData).catch(e => console.warn("Failed to cache PDF:", e.message));
+    }
+
     const dateStr = new Date().toISOString().slice(0, 10);
     res.setHeader("Content-Type", "application/pdf");
     res.setHeader("Content-Disposition", `attachment; filename="accessibility-audit-${dateStr}.pdf"`);
-    return res.send(pdf);
+    return res.send(pdfData);
   } catch (e: any) {
     return res.status(500).json({ error: "PDF generation failed", message: String(e?.message || e) });
   }
